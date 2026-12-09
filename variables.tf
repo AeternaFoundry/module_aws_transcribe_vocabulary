@@ -10,6 +10,10 @@ Optional:
     - tags
     - tags_all
     - vocabulary_file_uri
+    - timeouts (block):
+        - create (optional)
+        - delete (optional)
+        - update (optional)
 EOT
 
   type = map(object({
@@ -20,6 +24,11 @@ EOT
     tags                = optional(map(string))
     tags_all            = optional(map(string))
     vocabulary_file_uri = optional(string)
+    timeouts = optional(object({
+      create = optional(string)
+      delete = optional(string)
+      update = optional(string)
+    }))
   }))
   validation {
     condition = alltrue([
